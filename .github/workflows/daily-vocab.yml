@@ -3,7 +3,7 @@ name: Daily Vocab Update
 on:
   schedule:
     # Jalan setiap hari pukul 00:00 UTC = 07:00 WIB
-    - cron: '0 0 * * *'
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
       - name: Pick daily vocabulary & generate SVG banner
         run: node scripts/pick-daily-word.mjs
@@ -27,7 +27,7 @@ jobs:
       - name: Commit and push changes
         run: |
           git config user.name "Handika27"
-          git config user.email "handika27@users.noreply.github.com"
+          git config user.email "handikaptm@gmail.com"
           git add data/today.json data/published.json assets/daily-card.svg
           if git diff --staged --quiet; then
             echo "Tidak ada perubahan untuk di-commit."
