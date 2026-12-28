@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Daily Vocab Cards — Inggris, Jepang &amp; Mandarin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ENGLISH • 日本語 • 中文</p>
+          <h1>Daily Vocab Cards</h1>
+        </div>
+        <div class="topbar__meta">
+          <span class="streak-pill" id="streakBadge">🔥 0 hari streak</span>
+          <span class="updated-text" id="updatedAt">Memuat...</span>
+        </div>
+      </header>
+
+      <nav class="tab-bar" role="tablist" aria-label="Navigasi">
+        <button type="button" class="tab-btn is-active" data-tab="today" role="tab" aria-selected="true">Hari Ini</button>
+        <button type="button" class="tab-btn" data-tab="archive" role="tab" aria-selected="false">Arsip (<span id="archiveCount">0</span>)</button>
+      </nav>
+
+      <!-- Tab: Hari Ini -->
+      <section id="panelToday" class="tab-panel">
+        <div class="flashcard-grid" id="todayGrid"></div>
+        <p class="hint-text">Klik kartu untuk membalik dan melihat pelafalan, arti, serta contoh kalimat.</p>
+      </section>
+
+      <!-- Tab: Arsip -->
+      <section id="panelArchive" class="tab-panel" hidden>
+        <div class="filter-bar" id="langFilter">
+          <button type="button" class="filter-pill is-active" data-lang="all">Semua</button>
+          <button type="button" class="filter-pill" data-lang="en">English</button>
+          <button type="button" class="filter-pill" data-lang="ja">日本語</button>
+          <button type="button" class="filter-pill" data-lang="zh">中文</button>
+        </div>
+        <div class="archive-list" id="archiveList"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Diperbarui otomatis setiap hari pukul 07:00 WIB via GitHub Actions &bull; Audio oleh Web Speech API bawaan browser</p>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

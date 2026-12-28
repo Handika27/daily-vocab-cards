@@ -1,0 +1,152 @@
+[
+  {
+    "id": "en-001",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Resilient",
+    "reading": "/rɪˈzɪl.jənt/",
+    "meaning": "Tangguh; mampu bangkit kembali dengan cepat dari kesulitan.",
+    "example": "She remained resilient after the unexpected setback.",
+    "exampleTranslation": "Ia tetap tangguh setelah menghadapi hambatan yang tak terduga."
+  },
+  {
+    "id": "ja-001",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "食べる",
+    "reading": "たべる (taberu)",
+    "meaning": "Makan",
+    "example": "朝ごはんを食べる。",
+    "exampleTranslation": "Makan sarapan pagi."
+  },
+  {
+    "id": "zh-001",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "学习",
+    "reading": "xuéxí",
+    "meaning": "Belajar",
+    "example": "我每天学习中文。",
+    "exampleTranslation": "Saya belajar bahasa Mandarin setiap hari."
+  },
+  {
+    "id": "en-002",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Pragmatic",
+    "reading": "/præɡˈmæt.ɪk/",
+    "meaning": "Pragmatis; berfokus pada solusi yang praktis dan realistis.",
+    "example": "We took a pragmatic approach to finish the thesis on time.",
+    "exampleTranslation": "Kami mengambil pendekatan pragmatis untuk menyelesaikan skripsi tepat waktu."
+  },
+  {
+    "id": "ja-002",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "覚える",
+    "reading": "おぼえる (oboeru)",
+    "meaning": "Mengingat; menghafal",
+    "example": "毎日新しい言葉を覚える。",
+    "exampleTranslation": "Menghafal kosakata baru setiap hari."
+  },
+  {
+    "id": "zh-002",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "坚持",
+    "reading": "jiānchí",
+    "meaning": "Bertahan; konsisten; pantang menyerah",
+    "example": "只要坚持，就能看到进步。",
+    "exampleTranslation": "Selama konsisten, kamu pasti bisa melihat kemajuan."
+  },
+  {
+    "id": "en-003",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Concise",
+    "reading": "/kənˈsaɪs/",
+    "meaning": "Ringkas namun jelas dan padat informasi.",
+    "example": "Keep your presentation slides clean and concise.",
+    "exampleTranslation": "Buat slide presentasimu bersih dan ringkas."
+  },
+  {
+    "id": "ja-003",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "準備",
+    "reading": "じゅんび (junbi)",
+    "meaning": "Persiapan",
+    "example": "発表の準備をしています。",
+    "exampleTranslation": "Sedang mempersiapkan presentasi."
+  },
+  {
+    "id": "zh-003",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "习惯",
+    "reading": "xíguàn",
+    "meaning": "Kebiasaan; terbiasa",
+    "example": "早睡早起是好习惯。",
+    "exampleTranslation": "Tidur lebih awal dan bangun pagi adalah kebiasaan baik."
+  },
+  {
+    "id": "en-004",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Iterate",
+    "reading": "/ˈɪt.ər.eɪt/",
+    "meaning": "Mengulang dan menyempurnakan secara bertahap.",
+    "example": "Good designers prototype, test, and iterate quickly.",
+    "exampleTranslation": "Desainer yang baik membuat prototipe, menguji, dan menyempurnakan dengan cepat."
+  },
+  {
+    "id": "ja-004",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "改善",
+    "reading": "かいぜん (kaizen)",
+    "meaning": "Perbaikan berkelanjutan",
+    "example": "少しずつデザインを改善する。",
+    "exampleTranslation": "Memperbaiki desain sedikit demi sedikit."
+  },
+  {
+    "id": "zh-004",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "进步",
+    "reading": "jìnbù",
+    "meaning": "Kemajuan; berkembang",
+    "example": "你的发音进步很快。",
+    "exampleTranslation": "Pelafalanmu berkembang dengan sangat cepat."
+  },
+  {
+    "id": "en-005",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Seamless",
+    "reading": "/ˈsiːm.ləs/",
+    "meaning": "Mulus tanpa hambatan atau terasa sangat menyatu.",
+    "example": "The app provides a seamless transition between dark and light themes.",
+    "exampleTranslation": "Aplikasi ini menyediakan transisi mulus antara tema gelap dan terang."
+  },
+  {
+    "id": "ja-005",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "集中",
+    "reading": "しゅうちゅう (shuuchuu)",
+    "meaning": "Fokus; konsentrasi",
+    "example": "今は勉強に集中したい。",
+    "exampleTranslation": "Sekarang saya ingin fokus belajar."
+  },
+  {
+    "id": "zh-005",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "专注",
+    "reading": "zhuānzhù",
+    "meaning": "Fokus penuh; tekun",
+    "example": "保持专注，效率会更高。",
+    "exampleTranslation": "Tetap fokus, efisiensi akan jauh lebih tinggi."
+  }
+]
