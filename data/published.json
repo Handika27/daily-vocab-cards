@@ -1,5 +1,38 @@
 [
   {
+    "id": "zh-002",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "坚持",
+    "reading": "jiānchí",
+    "meaning": "Bertahan; konsisten; pantang menyerah",
+    "example": "只要坚持，就能看到进步。",
+    "exampleTranslation": "Selama konsisten, kamu pasti bisa melihat kemajuan.",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "ja-002",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "覚える",
+    "reading": "おぼえる (oboeru)",
+    "meaning": "Mengingat; menghafal",
+    "example": "毎日新しい言葉を覚える。",
+    "exampleTranslation": "Menghafal kosakata baru setiap hari.",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "en-002",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Pragmatic",
+    "reading": "/præɡˈmæt.ɪk/",
+    "meaning": "Pragmatis; berfokus pada solusi yang praktis dan realistis.",
+    "example": "We took a pragmatic approach to finish the thesis on time.",
+    "exampleTranslation": "Kami mengambil pendekatan pragmatis untuk menyelesaikan skripsi tepat waktu.",
+    "date": "2026-12-28"
+  },
+  {
     "id": "en-001",
     "lang": "en",
     "langLabel": "English",

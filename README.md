@@ -7,7 +7,6 @@ Data harian, arsip, dan banner SVG di bawah diperbarui otomatis setiap hari puku
 **Live Website:** [https://handika27.github.io/daily-vocab-cards/](https://handika27.github.io/daily-vocab-cards/)
 
 ![Daily Vocab Cards](./assets/daily-card.svg)
-![Daily Vocab Cards](./assets/daily-card.svg)
 
 ## Fitur Utama
 
