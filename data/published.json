@@ -1,5 +1,38 @@
 [
   {
+    "id": "zh-003",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "习惯",
+    "reading": "xíguàn",
+    "meaning": "Kebiasaan; terbiasa",
+    "example": "早睡早起是好习惯。",
+    "exampleTranslation": "Tidur lebih awal dan bangun pagi adalah kebiasaan baik.",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "ja-003",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "準備",
+    "reading": "じゅんび (junbi)",
+    "meaning": "Persiapan",
+    "example": "発表の準備をしています。",
+    "exampleTranslation": "Sedang mempersiapkan presentasi.",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "en-003",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Concise",
+    "reading": "/kənˈsaɪs/",
+    "meaning": "Ringkas namun jelas dan padat informasi.",
+    "example": "Keep your presentation slides clean and concise.",
+    "exampleTranslation": "Buat slide presentasimu bersih dan ringkas.",
+    "date": "2026-12-28"
+  },
+  {
     "id": "zh-002",
     "lang": "zh",
     "langLabel": "中文",
