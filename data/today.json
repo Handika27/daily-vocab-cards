@@ -1,39 +1,39 @@
 {
-  "date": "2026-12-28",
-  "updated_at": "2026-12-28 22:22 WIB",
+  "date": "2026-12-29",
+  "updated_at": "2026-12-29 13:33 WIB",
   "items": [
     {
-      "id": "en-003",
+      "id": "en-004",
       "lang": "en",
       "langLabel": "English",
-      "word": "Concise",
-      "reading": "/kənˈsaɪs/",
-      "meaning": "Ringkas namun jelas dan padat informasi.",
-      "example": "Keep your presentation slides clean and concise.",
-      "exampleTranslation": "Buat slide presentasimu bersih dan ringkas.",
-      "date": "2026-12-28"
+      "word": "Iterate",
+      "reading": "/ˈɪt.ər.eɪt/",
+      "meaning": "Mengulang dan menyempurnakan secara bertahap.",
+      "example": "Good designers prototype, test, and iterate quickly.",
+      "exampleTranslation": "Desainer yang baik membuat prototipe, menguji, dan menyempurnakan dengan cepat.",
+      "date": "2026-12-29"
     },
     {
-      "id": "ja-003",
+      "id": "ja-004",
       "lang": "ja",
       "langLabel": "日本語",
-      "word": "準備",
-      "reading": "じゅんび (junbi)",
-      "meaning": "Persiapan",
-      "example": "発表の準備をしています。",
-      "exampleTranslation": "Sedang mempersiapkan presentasi.",
-      "date": "2026-12-28"
+      "word": "改善",
+      "reading": "かいぜん (kaizen)",
+      "meaning": "Perbaikan berkelanjutan",
+      "example": "少しずつデザインを改善する。",
+      "exampleTranslation": "Memperbaiki desain sedikit demi sedikit.",
+      "date": "2026-12-29"
     },
     {
-      "id": "zh-003",
+      "id": "zh-004",
       "lang": "zh",
       "langLabel": "中文",
-      "word": "习惯",
-      "reading": "xíguàn",
-      "meaning": "Kebiasaan; terbiasa",
-      "example": "早睡早起是好习惯。",
-      "exampleTranslation": "Tidur lebih awal dan bangun pagi adalah kebiasaan baik.",
-      "date": "2026-12-28"
+      "word": "进步",
+      "reading": "jìnbù",
+      "meaning": "Kemajuan; berkembang",
+      "example": "你的发音进步很快。",
+      "exampleTranslation": "Pelafalanmu berkembang dengan sangat cepat.",
+      "date": "2026-12-29"
     }
   ]
 }

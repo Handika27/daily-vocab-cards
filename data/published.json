@@ -1,5 +1,38 @@
 [
   {
+    "id": "zh-004",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "进步",
+    "reading": "jìnbù",
+    "meaning": "Kemajuan; berkembang",
+    "example": "你的发音进步很快。",
+    "exampleTranslation": "Pelafalanmu berkembang dengan sangat cepat.",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "ja-004",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "改善",
+    "reading": "かいぜん (kaizen)",
+    "meaning": "Perbaikan berkelanjutan",
+    "example": "少しずつデザインを改善する。",
+    "exampleTranslation": "Memperbaiki desain sedikit demi sedikit.",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "en-004",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Iterate",
+    "reading": "/ˈɪt.ər.eɪt/",
+    "meaning": "Mengulang dan menyempurnakan secara bertahap.",
+    "example": "Good designers prototype, test, and iterate quickly.",
+    "exampleTranslation": "Desainer yang baik membuat prototipe, menguji, dan menyempurnakan dengan cepat.",
+    "date": "2026-12-29"
+  },
+  {
     "id": "zh-003",
     "lang": "zh",
     "langLabel": "中文",
