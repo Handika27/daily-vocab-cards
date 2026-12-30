@@ -1,5 +1,38 @@
 [
   {
+    "id": "zh-005",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "专注",
+    "reading": "zhuānzhù",
+    "meaning": "Fokus penuh; tekun",
+    "example": "保持专注，效率会更高。",
+    "exampleTranslation": "Tetap fokus, efisiensi akan jauh lebih tinggi.",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "ja-005",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "集中",
+    "reading": "しゅうちゅう (shuuchuu)",
+    "meaning": "Fokus; konsentrasi",
+    "example": "今は勉強に集中したい。",
+    "exampleTranslation": "Sekarang saya ingin fokus belajar.",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "en-005",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Seamless",
+    "reading": "/ˈsiːm.ləs/",
+    "meaning": "Mulus tanpa hambatan atau terasa sangat menyatu.",
+    "example": "The app provides a seamless transition between dark and light themes.",
+    "exampleTranslation": "Aplikasi ini menyediakan transisi mulus antara tema gelap dan terang.",
+    "date": "2026-12-30"
+  },
+  {
     "id": "zh-004",
     "lang": "zh",
     "langLabel": "中文",
