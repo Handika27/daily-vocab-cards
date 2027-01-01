@@ -11,8 +11,8 @@
 
     <!-- Header -->
     <text x="34" y="38" font-size="11.5" font-weight="800" letter-spacing="1.4" fill="#111111">ENGLISH • 日本語 • 中文</text>
-    <text x="846" y="38" text-anchor="end" font-size="12" font-weight="700" fill="#3f3f46">Update 2027-01-01 22:19 WIB</text>
-    <text x="34" y="72" font-size="27" font-weight="900" letter-spacing="-0.5" fill="#111111">Kosakata Hari Ini (2027-01-01)</text>
+    <text x="846" y="38" text-anchor="end" font-size="12" font-weight="700" fill="#3f3f46">Update 2027-01-02 00:37 WIB</text>
+    <text x="34" y="72" font-size="27" font-weight="900" letter-spacing="-0.5" fill="#111111">Kosakata Hari Ini (2027-01-02)</text>
 
     <!-- 3 Kartu Neo-Brutalism -->
     
@@ -26,10 +26,10 @@
         <rect x="18" y="18" width="80" height="26" rx="8" fill="#74c0fc" stroke="#111111" stroke-width="2" />
         <text x="58" y="35.5" text-anchor="middle" font-size="11" font-weight="800" fill="#111111">English</text>
         <!-- Konten kata -->
-        <text x="18" y="96" font-size="33" font-weight="800" fill="#111111">Resilient</text>
-        <text x="18" y="122" font-size="12.5" font-weight="700" fill="#1971c2">/rɪˈzɪl.jənt/</text>
+        <text x="18" y="96" font-size="33" font-weight="800" fill="#111111">Pragmatic</text>
+        <text x="18" y="122" font-size="12.5" font-weight="700" fill="#1971c2">/præɡˈmæt.ɪk/</text>
         <line x1="18" y1="138" x2="238" y2="138" stroke="#111111" stroke-width="2" />
-        <text x="18" y="162" font-size="12.5" font-weight="700" fill="#111111">Tangguh; mampu bangkit kembali dengan c...</text>
+        <text x="18" y="162" font-size="12.5" font-weight="700" fill="#111111">Pragmatis; berfokus pada solusi yang pr...</text>
       </g>
       <g transform="translate(312, 102)">
         <!-- Hard shadow -->
@@ -41,10 +41,10 @@
         <rect x="18" y="18" width="80" height="26" rx="8" fill="#ffd43b" stroke="#111111" stroke-width="2" />
         <text x="58" y="35.5" text-anchor="middle" font-size="11" font-weight="800" fill="#111111">日本語</text>
         <!-- Konten kata -->
-        <text x="18" y="96" font-size="33" font-weight="800" fill="#111111">食べる</text>
-        <text x="18" y="122" font-size="12.5" font-weight="700" fill="#1971c2">たべる (taberu)</text>
+        <text x="18" y="96" font-size="33" font-weight="800" fill="#111111">覚える</text>
+        <text x="18" y="122" font-size="12.5" font-weight="700" fill="#1971c2">おぼえる (oboeru)</text>
         <line x1="18" y1="138" x2="238" y2="138" stroke="#111111" stroke-width="2" />
-        <text x="18" y="162" font-size="12.5" font-weight="700" fill="#111111">Makan</text>
+        <text x="18" y="162" font-size="12.5" font-weight="700" fill="#111111">Mengingat; menghafal</text>
       </g>
       <g transform="translate(590, 102)">
         <!-- Hard shadow -->
@@ -56,10 +56,10 @@
         <rect x="18" y="18" width="80" height="26" rx="8" fill="#69db7c" stroke="#111111" stroke-width="2" />
         <text x="58" y="35.5" text-anchor="middle" font-size="11" font-weight="800" fill="#111111">中文</text>
         <!-- Konten kata -->
-        <text x="18" y="96" font-size="33" font-weight="800" fill="#111111">学习</text>
-        <text x="18" y="122" font-size="12.5" font-weight="700" fill="#1971c2">xuéxí</text>
+        <text x="18" y="96" font-size="33" font-weight="800" fill="#111111">坚持</text>
+        <text x="18" y="122" font-size="12.5" font-weight="700" fill="#1971c2">jiānchí</text>
         <line x1="18" y1="138" x2="238" y2="138" stroke="#111111" stroke-width="2" />
-        <text x="18" y="162" font-size="12.5" font-weight="700" fill="#111111">Belajar</text>
+        <text x="18" y="162" font-size="12.5" font-weight="700" fill="#111111">Bertahan; konsisten; pantang menyerah</text>
       </g>
 
     <!-- Footer -->
