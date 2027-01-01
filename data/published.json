@@ -1,5 +1,38 @@
 [
   {
+    "id": "zh-001",
+    "lang": "zh",
+    "langLabel": "中文",
+    "word": "学习",
+    "reading": "xuéxí",
+    "meaning": "Belajar",
+    "example": "我每天学习中文。",
+    "exampleTranslation": "Saya belajar bahasa Mandarin setiap hari.",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "ja-001",
+    "lang": "ja",
+    "langLabel": "日本語",
+    "word": "食べる",
+    "reading": "たべる (taberu)",
+    "meaning": "Makan",
+    "example": "朝ごはんを食べる。",
+    "exampleTranslation": "Makan sarapan pagi.",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "en-001",
+    "lang": "en",
+    "langLabel": "English",
+    "word": "Resilient",
+    "reading": "/rɪˈzɪl.jənt/",
+    "meaning": "Tangguh; mampu bangkit kembali dengan cepat dari kesulitan.",
+    "example": "She remained resilient after the unexpected setback.",
+    "exampleTranslation": "Ia tetap tangguh setelah menghadapi hambatan yang tak terduga.",
+    "date": "2027-01-01"
+  },
+  {
     "id": "zh-004",
     "lang": "zh",
     "langLabel": "中文",
