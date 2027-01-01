@@ -2,9 +2,24 @@ name: Daily Vocab Update
 
 on:
   schedule:
-    # Jalan setiap hari pukul 00:00 UTC = 07:00 WIB
-    - cron: "0 0 * * *"
+    # 6 slot/hari (WIB = UTC+7), menit ganjil di luar jam sibuk :00/:30
+    # 01:23 UTC = 08:23 WIB
+    # 02:11 UTC = 09:11 WIB
+    # 04:23 UTC = 11:23 WIB
+    # 06:37 UTC = 13:37 WIB
+    # 09:23 UTC = 16:23 WIB
+    # 12:11 UTC = 19:11 WIB
+    - cron: "23 1 * * *"
+    - cron: "11 2 * * *"
+    - cron: "23 4 * * *"
+    - cron: "37 6 * * *"
+    - cron: "23 9 * * *"
+    - cron: "11 12 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: daily-vocab-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,23 +30,48 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # wajib agar bisa menghitung jumlah commit hari ini
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Pick daily vocabulary & generate SVG banner
         run: node scripts/pick-daily-word.mjs
 
-      - name: Commit and push changes
+      - name: Commit kosakata harian + catch-up minimal 4 commit/hari
         run: |
+          TODAY=$(TZ=Asia/Jakarta date '+%Y-%m-%d')
+          NOW_WIB=$(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M WIB')
+
           git config user.name "Handika27"
           git config user.email "handikaptm@gmail.com"
+
+          # 1. Commit data kosakata & SVG jika ada perubahan
           git add data/today.json data/published.json assets/daily-card.svg
-          if git diff --staged --quiet; then
-            echo "Tidak ada perubahan untuk di-commit."
-          else
-            git commit -m "chore(vocab): update kosakata harian $(date -u +%Y-%m-%d)"
-            git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(vocab): update kosakata harian $TODAY"
+            git pull --rebase --autostash || true
+            git push || (git pull --rebase && git push)
           fi
+
+          # 2. Target minimal 4 commit sukses per hari (catch-up)
+          TARGET=4
+          COUNT=$(git log --oneline --since="$TODAY 00:00:00 +0700" | wc -l)
+          echo "Commit hari ini ($TODAY): $COUNT / $TARGET"
+
+          if [ ! -f data/streak-log.md ]; then
+            printf '# Daily Vocab Cards — Daily Heartbeat Log\n\n' > data/streak-log.md
+          fi
+
+          while [ "$COUNT" -lt "$TARGET" ]; do
+            NEXT=$((COUNT + 1))
+            echo "- $NOW_WIB — vocab heartbeat #$NEXT/$TARGET" >> data/streak-log.md
+            git add data/streak-log.md
+            git commit -m "chore(vocab): heartbeat $TODAY #$NEXT"
+            git pull --rebase --autostash || true
+            git push || (git pull --rebase && git push)
+            COUNT=$((COUNT + 1))
+          done
