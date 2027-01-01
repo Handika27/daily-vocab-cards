@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 const TIMEZONE = "Asia/Jakarta";
 const LANG_ORDER = ["en", "ja", "zh"];
+const COOLDOWN_DAYS = 180; // Anti-duplikat selama 6 bulan (180 hari)
 
 function getWibParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -33,6 +34,13 @@ function readJson(path, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function daysBetween(dateStrA, dateStrB) {
+  const a = new Date(`${dateStrA}T00:00:00Z`).getTime();
+  const b = new Date(`${dateStrB}T00:00:00Z`).getTime();
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return Infinity;
+  return Math.floor(Math.abs(b - a) / 86400000);
 }
 
 function buildDailySvg(todayData, totalPublished, totalBank) {
@@ -88,7 +96,7 @@ function buildDailySvg(todayData, totalPublished, totalBank) {
 
     <!-- Footer -->
     <line x1="34" y1="312" x2="846" y2="312" stroke="#111111" stroke-width="2" />
-    <text x="34" y="331" font-size="11.5" font-weight="700" fill="#3f3f46">Arsip: ${totalPublished} / ${totalBank} kata tayang  •  Diperbarui otomatis setiap hari pukul 07:00 WIB via GitHub Actions</text>
+    <text x="34" y="331" font-size="11.5" font-weight="700" fill="#3f3f46">Arsip: ${totalPublished} / ${totalBank} kata tayang  •  Anti-duplikat ${COOLDOWN_DAYS} hari  •  Otomatis via GitHub Actions</text>
   </g>
 </svg>`;
 }
@@ -107,28 +115,68 @@ function main() {
   }
 
   let published = readJson(publishedPath, []);
+  const existingToday = readJson(todayPath, null);
   const wib = getWibParts(new Date());
   const dateStr = `${wib.year}-${wib.month}-${wib.day}`;
   const updatedAt = `${dateStr} ${wib.hour}:${wib.minute} WIB`;
 
-  // Pilih 1 kata baru per bahasa (EN, JA, ZH) yang belum pernah tayang
-  const usedIds = new Set(published.map((item) => item.id));
-  const picked = [];
-
-  for (const lang of LANG_ORDER) {
-    const candidates = bank.filter((item) => item.lang === lang && !usedIds.has(item.id));
-    let chosen;
-    if (candidates.length > 0) {
-      chosen = candidates[0];
-    } else {
-      const fallback = bank.filter((item) => item.lang === lang);
-      if (fallback.length > 0) {
-        const dayIndex = Math.floor(Date.now() / 86400000) % fallback.length;
-        chosen = fallback[dayIndex];
+  // Jika hari ini sudah punya kata terpilih, JANGAN ganti kata lagi (tetap 1 kata/hari)
+  let picked = [];
+  if (
+    existingToday &&
+    existingToday.date === dateStr &&
+    Array.isArray(existingToday.items) &&
+    existingToday.items.length > 0
+  ) {
+    picked = existingToday.items;
+    console.log(`Kata untuk ${dateStr} sudah dikunci (${picked.length} kata). Tidak memilih ulang.`);
+  } else {
+    // Catat tanggal tayang terakhir setiap ID kata
+    const lastUsedMap = new Map();
+    for (const item of published) {
+      const prev = lastUsedMap.get(item.id);
+      if (!prev || String(item.date) > String(prev)) {
+        lastUsedMap.set(item.id, item.date);
       }
     }
-    if (chosen) {
-      picked.push({ ...chosen, date: dateStr });
+
+    // Pilih 1 kata per bahasa (EN, JA, ZH) yang belum pernah tayang dalam 180 hari terakhir
+    for (const lang of LANG_ORDER) {
+      const langBank = bank.filter((item) => item.lang === lang);
+      if (!langBank.length) continue;
+
+      // Prioritas 1: belum pernah tayang sama sekali
+      const neverUsed = langBank.filter((item) => !lastUsedMap.has(item.id));
+      let chosen;
+
+      if (neverUsed.length > 0) {
+        chosen = neverUsed[0];
+      } else {
+        // Prioritas 2: sudah pernah tayang, tapi sudah lewat >= 180 hari
+        const cooledDown = langBank
+          .filter((item) => daysBetween(lastUsedMap.get(item.id), dateStr) >= COOLDOWN_DAYS)
+          .sort((a, b) => String(lastUsedMap.get(a.id)).localeCompare(String(lastUsedMap.get(b.id))));
+
+        if (cooledDown.length > 0) {
+          chosen = cooledDown[0];
+        } else {
+          // Fallback teraman: jika stok bank habis sebelum 180 hari, ambil yang PALING LAMA tidak tayang
+          chosen = [...langBank].sort((a, b) =>
+            String(lastUsedMap.get(a.id)).localeCompare(String(lastUsedMap.get(b.id))),
+          )[0];
+        }
+      }
+
+      if (chosen) {
+        picked.push({ ...chosen, date: dateStr });
+      }
+    }
+
+    for (const item of picked) {
+      const exists = published.some((p) => p.id === item.id && p.date === item.date);
+      if (!exists) {
+        published.unshift(item);
+      }
     }
   }
 
@@ -138,18 +186,15 @@ function main() {
     items: picked,
   };
 
-  for (const item of picked) {
-    const exists = published.some((p) => p.id === item.id && p.date === item.date);
-    if (!exists) {
-      published.unshift(item);
-    }
-  }
-
   writeFileSync(todayPath, JSON.stringify(todayData, null, 2) + "\n", "utf8");
   writeFileSync(publishedPath, JSON.stringify(published, null, 2) + "\n", "utf8");
-  writeFileSync(join("assets", "daily-card.svg"), buildDailySvg(todayData, new Set(published.map((p) => p.id)).size, bank.length), "utf8");
+  writeFileSync(
+    join("assets", "daily-card.svg"),
+    buildDailySvg(todayData, new Set(published.map((p) => p.id)).size, bank.length),
+    "utf8",
+  );
 
-  console.log(`Updated Daily Vocab (${updatedAt}) — ${picked.length} kata baru.`);
+  console.log(`Updated Daily Vocab (${updatedAt}) — ${picked.length} kata aktif hari ini.`);
 }
 
 main();
